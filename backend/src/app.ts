@@ -44,12 +44,10 @@ export function createApp() {
     res.json({ ok: true });
   });
 
-  if (env.nodeEnv !== 'production') {
-    app.get('/api/docs.json', (_req, res) => {
-      res.json(openApiSpec);
-    });
-    app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'Steadily API' }));
-  }
+  app.get('/api/docs.json', (_req, res) => {
+    res.json(openApiSpec);
+  });
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, { customSiteTitle: 'Steadily API' }));
 
   const api = Router();
   api.use('/auth', authRouter);
