@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tickora: Daily Routine Planner, Journal, Mood &amp; Expense Tracker</title>
+  <meta name="description" content="Tickora is a daily life app for Android and iOS. Build a reusable routine, check off activities, log why you missed one, keep a journal, track mood and expenses, chat in private groups, and review your day.">
+  <meta name="keywords" content="daily routine app, daily planner, habit tracker, journal app, mood tracker, expense tracker, daily review, private group chat, routine checklist, Tickora">
+  <meta name="author" content="Tickora">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#6948bb">
+  <link rel="canonical" href="https://tickora.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tickora">
+  <meta property="og:title" content="Tickora: your whole day, kept in one place">
+  <meta property="og:description" content="Plan your routine, record what happened, track mood and spending, and review your day. A private daily life app for Android and iOS.">
+  <meta property="og:url" content="https://tickora.app/">
+  <meta property="og:image" content="https://tickora.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tickora app showing today's routine with completed and upcoming activities">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tickora: your whole day, kept in one place">
+  <meta name="twitter:description" content="Routine, journal, mood, expenses, private groups and a daily review in one app.">
+  <meta name="twitter:image" content="https://tickora.app/assets/og-image.png">
+
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://tickora.app/#org",
+        "name": "Tickora",
+        "url": "https://tickora.app/",
+        "logo": "https://tickora.app/assets/apple-touch-icon.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://tickora.app/#website",
+        "url": "https://tickora.app/",
+        "name": "Tickora",
+        "publisher": { "@id": "https://tickora.app/#org" }
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Tickora",
+        "operatingSystem": "Android, iOS",
+        "applicationCategory": "LifestyleApplication",
+        "description": "Daily life management app: reusable routines, activity checklist with missed-reason tracking, journal, meals, mood check-ins, expenses, private groups, calendar history, daily and monthly reviews, and an assistant.",
+        "url": "https://tickora.app/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "featureList": [
+          "Reusable daily routine",
+          "Activity checklist with completed, missed, rescheduled and skipped states",
+          "Missed activity reasons",
+          "One-time activities for a single day",
+          "Notes and photos on completed activities",
+          "Daily journal and meal log",
+          "Mood check-in and mood history",
+          "Expense tracking with category reports",
+          "Private group chat",
+          "Calendar and daily history",
+          "Daily review and monthly report",
+          "Assistant with daily summaries"
+        ],
+        "publisher": { "@id": "https://tickora.app/#org" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Tickora just a to-do list?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. A to-do list forgets yesterday. Tickora keeps a record of each day: which activities you finished, which you missed and why, what you wrote, how you felt and what you spent." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I have to recreate my routine every day?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. You set up your routine once and it repeats on the days you choose. One-time activities are added to a single date and never change the routine." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Tickora mark an activity as missed automatically?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. When the time passes, the activity stays pending so you can still complete it late, reschedule it or mark it missed with a reason." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can group members see my journal, mood or expenses?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Your journal, mood, expenses and routine are private. Group members only see the messages you send in that group." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms does Tickora support?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Tickora is built for Android and iOS." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the assistant change my plans on its own?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The assistant suggests, and nothing is added until you approve it. Suggestions only ever apply to a single day, never your recurring routine." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="Tickora home">
+        <img src="/assets/favicon.svg" alt="" width="32" height="32">
+        <span>Tickora</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav__links">
+          <li><a href="#plan">Features</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--small" href="#download">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="hero-title">Your whole day, kept in one quiet place.</h1>
+          <p class="lede">Tickora holds your routine, the moments in between and how the day really went. Plan it in the morning. Look back on it at night. Do a little better tomorrow.</p>
+          <div class="hero__cta">
+            <a class="btn" href="#download">Download for Android</a>
+            <a class="btn btn--ghost" href="#plan">See how a day works</a>
+          </div>
+          <p class="hero__note">Free. Android and iOS. Your diary stays yours.</p>
+        </div>
+
+        <div class="phone" aria-label="Interactive preview of the Tickora My Day screen">
+          <div class="phone__screen">
+            <div class="app-head">
+              <div>
+                <p class="app-hello">Good morning, Priya</p>
+                <p class="app-date" data-today>Friday, November 6</p>
+              </div>
+              <span class="app-avatar" aria-hidden="true"></span>
+            </div>
+
+            <div class="app-progress">
+              <div>
+                <p class="app-progress__label">Your day</p>
+                <p class="app-progress__count"><span data-done>3</span> of <span data-total>6</span> done</p>
+                <p class="app-progress__note" data-note>You're making progress. Keep going!</p>
+              </div>
+              <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+                <circle cx="36" cy="36" r="30" class="ring__track"/>
+                <circle cx="36" cy="36" r="30" class="ring__bar" data-ring/>
+                <text x="36" y="41" text-anchor="middle" data-pct>50%</text>
+              </svg>
+            </div>
+
+            <p class="app-section">Today's routine</p>
+            <ul class="routine" data-routine>
+              <li class="task is-done"><button type="button" aria-pressed="true"><span class="task__check"></span><span class="task__body"><span class="task__title">Wake up</span><span class="task__time">7:00 – 8:00 AM</span></span><span class="task__status">Completed</span></button></li>
+              <li class="task is-done"><button type="button" aria-pressed="true"><span class="task__check"></span><span class="task__body"><span class="task__title">Breakfast</span><span class="task__time">9:00 AM</span></span><span class="task__status">Completed</span></button></li>
+              <li class="task is-done"><button type="button" aria-pressed="true"><span class="task__check"></span><span class="task__body"><span class="task__title">Detox water</span><span class="task__time">10:00 AM – 1:00 PM</span></span><span class="task__status">Completed</span></button></li>
+              <li class="task"><button type="button" aria-pressed="false"><span class="task__check"></span><span class="task__body"><span class="task__title">Lunch</span><span class="task__time">1:00 – 2:00 PM</span></span><span class="task__status">Upcoming</span></button></li>
+              <li class="task"><button type="button" aria-pressed="false"><span class="task__check"></span><span class="task__body"><span class="task__title">Tea time</span><span class="task__time">3:00 PM</span></span><span class="task__status">Upcoming</span></button></li>
+              <li class="task"><button type="button" aria-pressed="false"><span class="task__check"></span><span class="task__body"><span class="task__title">Family time</span><span class="task__time">9:00 – 10:00 PM</span></span><span class="task__status">Upcoming</span></button></li>
+            </ul>
+            <p class="phone__hint">Tap an activity to check it off</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="loop" aria-label="How Tickora works">
+      <ol class="wrap loop__list">
+        <li>Plan your day</li>
+        <li>Follow your routine</li>
+        <li>Record what happened</li>
+        <li>Review your day</li>
+        <li>Improve tomorrow</li>
+      </ol>
+    </section>
+
+    <div class="day" id="plan">
+      <section class="hour" aria-labelledby="h-plan">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="07:00">7:00<small>am</small></time>
+          <div class="hour__copy">
+            <h2 id="h-plan">Set your routine once. It shows up every day.</h2>
+            <p>Add wake-up, meals, work, walks, family time, anything you do. Pick the days it repeats, a time window, an icon and colour, and a reminder. Tomorrow it is already waiting for you.</p>
+            <ul class="facts">
+              <li>Start and end times, or flexible</li>
+              <li>Daily, weekdays or custom repeat</li>
+              <li>Categories, icons and colours</li>
+              <li>Reminders before each activity</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card">
+            <figcaption>My routine</figcaption>
+            <ul class="mini-list">
+              <li><b>Wake up</b><span>7 – 8 AM</span></li>
+              <li><b>Breakfast</b><span>9 AM</span></li>
+              <li><b>Detox water</b><span>10 AM – 1 PM</span></li>
+              <li><b>Lunch</b><span>1 – 2 PM</span></li>
+              <li><b>Snacks</b><span>5 PM</span></li>
+              <li><b>Dinner</b><span>8 PM</span></li>
+              <li><b>Daily update</b><span>Flexible</span></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-extra">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="11:30">11:30<small>am</small></time>
+          <div class="hour__copy">
+            <h2 id="h-extra">Something unplanned? Add it to today only.</h2>
+            <p>A doctor's visit, a friend dropping by, a trip to the market. Add it to the day it happened and your regular routine stays exactly as it was.</p>
+          </div>
+          <figure class="hour__visual card card--tint">
+            <figcaption>Added for today</figcaption>
+            <ul class="chips">
+              <li>Went shopping</li>
+              <li>Visited a friend</li>
+              <li>Doctor appointment</li>
+              <li>Family event</li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-record">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="13:15">1:15<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-record">Finish an activity and keep the moment.</h2>
+            <p>When you mark something done, add when you did it, a note, a few photos, and what it cost. Lunch with family becomes a memory, not just a tick.</p>
+            <ul class="facts">
+              <li>Completion time</li>
+              <li>Notes and multiple photos</li>
+              <li>Linked expense</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card">
+            <figcaption>Lunch, completed at 1:15 PM</figcaption>
+            <p class="quote">Had lunch with family today. Tried the new dal recipe.</p>
+            <div class="photos" aria-hidden="true"><span></span><span></span></div>
+            <p class="meta-line">Food expense <b>₹240</b></p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-missed">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="16:00">4:00<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-missed">Missed something? Say why. No guilt, just a note.</h2>
+            <p>Tickora never marks an activity missed behind your back. Once the time passes, you can still finish it late, move it, skip it, or mark it missed with a reason. Over time the reasons tell you what keeps getting in the way.</p>
+            <ul class="facts">
+              <li>Completed, missed, rescheduled, skipped, pending</li>
+              <li>Quick reasons plus your own words</li>
+              <li>Patterns show up in your review</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card">
+            <figcaption>Why did you miss your evening walk?</figcaption>
+            <ul class="chips chips--pick">
+              <li>Forgot about it</li>
+              <li aria-current="true">Busy with work</li>
+              <li>Not feeling well</li>
+              <li>Unexpected work</li>
+              <li>Not interested today</li>
+            </ul>
+            <p class="quote">Long call ran late. Will walk after dinner.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-spend">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="18:30">6:30<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-spend">See where the money went today.</h2>
+            <p>Log spending in seconds with a category, payment method and note. Daily, weekly and monthly reports show which categories take the most.</p>
+            <ul class="facts">
+              <li>Food, shopping, travel, household, health, bills and more</li>
+              <li>Cash, card or UPI</li>
+              <li>Category breakdown and monthly report</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card">
+            <figcaption>This week</figcaption>
+            <ul class="bars">
+              <li style="--v:.82"><span>Food</span><b>₹1,840</b></li>
+              <li style="--v:.55"><span>Shopping</span><b>₹1,220</b></li>
+              <li style="--v:.34"><span>Travel</span><b>₹760</b></li>
+              <li style="--v:.2"><span>Health</span><b>₹450</b></li>
+            </ul>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-journal">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="20:30">8:30<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-journal">Write a few lines. Note how you feel.</h2>
+            <p>A private journal for each day, with photos and a meal log. Check in with one mood and any emotions that fit, then watch the pattern build in your mood history.</p>
+            <ul class="facts">
+              <li>Date-wise journal with photos</li>
+              <li>Breakfast, lunch, dinner and snacks log</li>
+              <li>Daily mood with emotions and history</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card">
+            <figcaption>How was today?</figcaption>
+            <div class="moods" role="radiogroup" aria-label="Mood">
+              <button type="button" role="radio" aria-checked="false" aria-label="Great">😄</button>
+              <button type="button" role="radio" aria-checked="true" aria-label="Good">😊</button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Okay">😐</button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Low">😔</button>
+              <button type="button" role="radio" aria-checked="false" aria-label="Bad">😣</button>
+            </div>
+            <ul class="chips">
+              <li>Relaxed</li>
+              <li>Happy</li>
+            </ul>
+            <p class="quote">Long walk in the evening cleared my head.</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour" aria-labelledby="h-groups">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="21:15">9:15<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-groups">Talk with the people you choose.</h2>
+            <p>Private groups for family and close friends. Only invited members can read messages, and only admins manage the group. Nothing from your journal, mood or spending is ever shared with them.</p>
+            <ul class="facts">
+              <li>Private by default, invite only</li>
+              <li>Photos and voice messages</li>
+              <li>Admin, member and mute controls</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card card--chat">
+            <figcaption>Family</figcaption>
+            <p class="bubble">Dinner at 8 tomorrow?</p>
+            <p class="bubble bubble--me">Yes! I'll bring dessert</p>
+            <p class="bubble">Perfect 🎉</p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="hour hour--last" aria-labelledby="h-review">
+        <div class="wrap hour__grid">
+          <time class="hour__clock" datetime="22:00">10:00<small>pm</small></time>
+          <div class="hour__copy">
+            <h2 id="h-review">End the day with an honest review.</h2>
+            <p>See what you finished, what slipped and why, your mood and spending, all on one page. Rate the day, write what went well, and pick one thing to improve tomorrow. The calendar keeps every day so you can open any date later.</p>
+            <ul class="facts">
+              <li>Daily review with a day score</li>
+              <li>Calendar with completion, mood and expense marks</li>
+              <li>Weekly insights and a monthly report</li>
+              <li>An assistant that summarises and suggests</li>
+            </ul>
+          </div>
+          <figure class="hour__visual card card--review">
+            <figcaption>Your day in review</figcaption>
+            <p class="score"><b>7</b>/10</p>
+            <ul class="mini-list">
+              <li><b>Completed</b><span>8 of 10</span></li>
+              <li><b>Missed</b><span>Evening walk</span></li>
+              <li><b>Mood</b><span>😊 Good</span></li>
+              <li><b>Spent</b><span>₹640</span></li>
+            </ul>
+            <p class="quote">Tomorrow: start the walk before the call.</p>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="assistant" aria-labelledby="h-assistant">
+      <div class="wrap assistant__grid">
+        <div>
+          <h2 id="h-assistant">An assistant that asks before it acts.</h2>
+          <p>Ask how your week went, what you spent on food, or what is still unfinished today. It writes a short summary of your day and can suggest carrying an activity to tomorrow. Nothing is added until you say yes, and it never touches your recurring routine.</p>
+        </div>
+        <div class="chat" aria-label="Example assistant conversation">
+          <p class="bubble bubble--me">What's still left today?</p>
+          <p class="bubble">Tea time and family time are still pending. Your evening walk was missed because work ran late. Want me to add the walk to tomorrow?</p>
+          <p class="bubble bubble--me">Yes, tomorrow only</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy" aria-labelledby="h-privacy">
+      <div class="wrap">
+        <h2 id="h-privacy">Private by design</h2>
+        <div class="privacy__grid">
+          <div>
+            <h3>Your diary is not a feed</h3>
+            <p>Journal entries, moods, expenses and routines are visible only to you. There is no public profile and nothing to like.</p>
+          </div>
+          <div>
+            <h3>Groups are invite only</h3>
+            <p>Only accepted members can read a group's messages. Admins control who joins.</p>
+          </div>
+          <div>
+            <h3>You stay in control</h3>
+            <p>Edit or delete anything you've written. Photos are only accessed when you choose to attach one.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="h-faq">
+      <div class="wrap wrap--narrow">
+        <h2 id="h-faq">Questions</h2>
+        <details>
+          <summary>Is Tickora just a to-do list?</summary>
+          <p>No. A to-do list forgets yesterday. Tickora keeps a record of each day: which activities you finished, which you missed and why, what you wrote, how you felt and what you spent.</p>
+        </details>
+        <details>
+          <summary>Do I have to recreate my routine every day?</summary>
+          <p>No. You set up your routine once and it repeats on the days you choose. One-time activities are added to a single date and never change the routine.</p>
+        </details>
+        <details>
+          <summary>Does Tickora mark an activity as missed automatically?</summary>
+          <p>No. When the time passes, the activity stays pending so you can still complete it late, reschedule it or mark it missed with a reason.</p>
+        </details>
+        <details>
+          <summary>Can group members see my journal, mood or expenses?</summary>
+          <p>No. Your journal, mood, expenses and routine are private. Group members only see the messages you send in that group.</p>
+        </details>
+        <details>
+          <summary>Which platforms does Tickora support?</summary>
+          <p>Tickora is built for Android and iOS.</p>
+        </details>
+        <details>
+          <summary>Does the assistant change my plans on its own?</summary>
+          <p>No. The assistant suggests, and nothing is added until you approve it. Suggestions only ever apply to a single day, never your recurring routine.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="download" id="download" aria-labelledby="h-download">
+      <div class="wrap download__inner">
+        <h2 id="h-download">Start tomorrow with a plan.</h2>
+        <p>Set up your routine in a few minutes. Tickora takes it from there.</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href="/downloads/tickora.apk" download>Download for Android</a>
+          <span class="btn btn--outline" aria-disabled="true">iOS coming soon</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <a class="brand" href="/" aria-label="Tickora home">
+        <img src="/assets/favicon.svg" alt="" width="28" height="28">
+        <span>Tickora</span>
+      </a>
+      <nav aria-label="Footer">
+        <ul class="footer__links">
+          <li><a href="#plan">Features</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+        </ul>
+      </nav>
+      <p class="footer__copy">© <span data-year>2026</span> Tickora</p>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
