@@ -750,7 +750,8 @@ p {
   visibility: hidden;
 }
 
-[data-view='slides'] .show__label {
+[data-view='slides'] .show__label,
+[data-view='slides'] .show__text {
   display: none;
 }
 
@@ -865,6 +866,14 @@ p {
   margin-top: 12px;
   font-weight: 600;
   font-size: 0.95rem;
+}
+
+.show__text {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.88rem;
+  line-height: 1.4;
 }
 
 /* Privacy */

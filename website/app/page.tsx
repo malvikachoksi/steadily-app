@@ -8,9 +8,9 @@ import ScrollNav from '@/components/ScrollNav';
 import TrailHero from '@/components/TrailHero';
 import { SITE } from '@/app/site';
 
-const TITLE = 'Steadily: daily routine planner, journal, mood and expense tracker';
+const TITLE = 'Steadily: daily routine planner, journal and mood tracker';
 const DESCRIPTION =
-  'Steadily helps you structure your day and find your peace. Build a routine that repeats, check it off as you go, note how the day felt and what you spent, and review your progress.';
+  'Plan a daily routine that repeats, check it off as you go, note your mood and spending, and review your progress in one calm app.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -135,7 +135,31 @@ const FAQ = [
   },
   {
     q: 'Which phones does Steadily support?',
-    a: 'Android today. iOS is coming soon.',
+    a: 'Android 8 or newer today. iOS is coming soon.',
+  },
+  {
+    q: 'How do I install Steadily?',
+    a: 'Download the app file from this page on your Android phone, open it and tap Install. Android may ask you to allow installs from your browser first. The Support page walks you through each step.',
+  },
+  {
+    q: 'Is Steadily free?',
+    a: 'Yes. Steadily is free to download and use today. If paid features are ever added, you will see the price first and nothing is charged unless you agree.',
+  },
+  {
+    q: 'What can I record in a day?',
+    a: 'Your activities with notes and photos, one mood check-in with feelings, journal entries for wins and lessons, your breakfast, lunch, snacks and dinner, and what you spent. It is all tied to the same date, so the day review shows it together.',
+  },
+  {
+    q: 'What do the insights show me?',
+    a: 'How much of your plan you completed in each part of life, your current streak, which activities you miss most often and the reasons you gave, and how much you spent. A monthly report puts the whole month on one page that you can share.',
+  },
+  {
+    q: 'Do I need an internet connection?',
+    a: 'Yes. Steadily needs a connection to load your day and save your changes. Your records are tied to your account, so they are there when you sign in again.',
+  },
+  {
+    q: 'Can I delete my account and data?',
+    a: 'Yes. You can edit or delete single entries in the app, or ask us to delete your account with everything stored in it. The Delete account page explains what is removed and how long it takes.',
   },
 ];
 

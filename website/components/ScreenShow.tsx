@@ -99,13 +99,14 @@ export default function ScreenShow({ screens }: { screens: readonly Screen[] }) 
         }}
         onDragStart={(e) => e.preventDefault()}
       >
-        {screens.map(([src, label], i) => {
+        {screens.map(([src, label, text], i) => {
           const { far, style } = place(i);
           return (
             <li key={src} className={far ? 'show__item is-far' : 'show__item'} style={style} aria-hidden={slides && i !== active}>
               <button type="button" tabIndex={slides ? -1 : 0} onClick={() => pick(i)}>
                 <Phone src={src} alt={`${label} screen`} />
                 <span className="show__label">{label}</span>
+                <span className="show__text">{text}</span>
               </button>
             </li>
           );
