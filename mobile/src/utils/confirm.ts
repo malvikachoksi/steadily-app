@@ -11,3 +11,11 @@ export function confirmDelete(title: string, message: string, onConfirm: () => v
     { text: action, style: 'destructive', onPress: onConfirm },
   ]);
 }
+
+export function notice(title: string, message: string) {
+  if (Platform.OS === 'web') {
+    window.alert(`${title}\n${message}`);
+    return;
+  }
+  Alert.alert(title, message);
+}

@@ -84,7 +84,9 @@ export default function ActivityFormScreen() {
   const [reminder, setReminder] = useState(template?.reminder ?? true);
   const [picker, setPicker] = useState<'start' | 'end' | 'date' | null>(null);
 
-  const canSave = title.trim().length > 0 && (!isRoutine || days.length > 0);
+  const endBeforeStart = hasEnd && !flexible && clockOf(end) <= clockOf(start);
+
+  const canSave = title.trim().length > 0 && (!isRoutine || days.length > 0) && !endBeforeStart;
 
   const save = () => {
     const shared = {
@@ -176,7 +178,7 @@ export default function ActivityFormScreen() {
         <ToggleRow label="Flexible time" value={flexible} onChange={setFlexible} />
         {!flexible && (
           <>
-            <Field label="Start time">
+            <Field label="Start at">
               <ValueButton
                 icon="schedule"
                 label="Pick start time"
@@ -184,22 +186,33 @@ export default function ActivityFormScreen() {
                 onPress={() => setPicker((p) => (p === 'start' ? null : 'start'))}
               />
             </Field>
-            <ToggleRow label="Has end time" value={hasEnd} onChange={setHasEnd} />
+            <ToggleRow label="Finish by a set time" value={hasEnd} onChange={setHasEnd} />
             {hasEnd && (
-              <Field label="End time">
+              <Field label="Finish by">
                 <ValueButton
-                  icon="schedule"
-                  label="Pick end time"
+                  icon="alarm-on"
+                  label="Pick finish time"
                   value={formatClock(clockOf(end))}
                   onPress={() => setPicker((p) => (p === 'end' ? null : 'end'))}
                 />
+                {endBeforeStart ? (
+                  <Text style={styles.error}>Finish time must be after start time</Text>
+                ) : (
+                  hasEnd && (
+                    <Text style={styles.hint}>
+                      Can be completed between {formatClock(clockOf(start))} and {formatClock(clockOf(end))}
+                    </Text>
+                  )
+                )}
               </Field>
             )}
           </>
         )}
         {picker && (
           <DateTimePicker
-            value={picker === 'start' ? start : picker === 'end' ? end : fromDayKey(date)}
+            value={
+              picker === 'start' ? start : picker === 'end' ? end : fromDayKey(date)
+            }
             mode={picker === 'date' ? 'date' : 'time'}
             display={Platform.OS === 'ios' ? 'spinner' : 'default'}
             onChange={(event, picked) => {
@@ -295,6 +308,16 @@ const styles = themed(() => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+  },
+  hint: {
+    ...typography.bodyMd,
+    color: colors.onSurfaceVariant,
+    marginTop: 4,
+  },
+  error: {
+    ...typography.bodyMd,
+    color: colors.error,
+    marginTop: 4,
   },
   toggleLabel: {
     ...typography.bodyMd,

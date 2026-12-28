@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Brand, { Mark } from '@/components/Brand';
 import Footer from '@/components/Footer';
 import Phone from '@/components/Phone';
+import ScreenShow from '@/components/ScreenShow';
 import ScrollEffects from '@/components/ScrollEffects';
 import ScrollNav from '@/components/ScrollNav';
 import TrailHero from '@/components/TrailHero';
@@ -96,20 +96,20 @@ const STEPS = [
 ] as const;
 
 const SCREENS = [
-  ['launch', 'Opening Steadily'],
-  ['my-day', 'My Day'],
-  ['routine', 'My routine'],
-  ['day', 'Day review'],
-  ['calendar', 'Calendar'],
-  ['insights', 'Insights'],
-  ['monthly-report', 'Monthly report'],
-  ['mood-check-in', 'Mood check-in'],
-  ['mood-history', 'Mood history'],
-  ['journal', 'Journal and meals'],
-  ['expenses', 'Expenses'],
-  ['expense-reports', 'Spending report'],
-  ['assistant', 'Assistant'],
-  ['profile', 'Profile'],
+  ['launch', 'Opening Steadily', 'A calm start, straight into your day.'],
+  ['my-day', 'My Day', 'What is done, what is next, and how far along you are.'],
+  ['routine', 'My routine', 'Every repeating activity, with its time and days.'],
+  ['day', 'Day review', 'One day at a glance: done, pending, missed and spent.'],
+  ['calendar', 'Calendar', 'Look back at any date, with mood and activity marks.'],
+  ['insights', 'Insights', 'See which habits hold and which ones slip.'],
+  ['monthly-report', 'Monthly report', 'Your whole month in one report you can share.'],
+  ['mood-check-in', 'Mood check-in', 'Pick a mood, add feelings and a short note.'],
+  ['mood-history', 'Mood history', 'How you have been feeling over time.'],
+  ['journal', 'Journal and meals', 'Wins, lessons and meals, kept with the day.'],
+  ['expenses', 'Expenses', 'Log spending on the day it happened.'],
+  ['expense-reports', 'Spending report', 'See where the money went.'],
+  ['assistant', 'Assistant', 'Summaries written from your own records.'],
+  ['profile', 'Profile', 'Your account and settings.'],
 ] as const;
 
 const FAQ = [
@@ -209,21 +209,20 @@ export default function Home() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap hero__grid">
             <div className="hero__copy">
-              <p className="hero__kicker">
-                <span className="app-icon"><Mark size={40} color="#fff" /></span>
+              <p className="hero__kicker" data-reveal>
                 Daily routine planner for Android
               </p>
-              <h1 id="hero-title" className="wordmark" aria-label="Steadily">
+              <h1 id="hero-title" className="wordmark" aria-label="Steadily" data-reveal>
                 <span aria-hidden="true">
                   Stead<span className="wordmark__i">ı<span className="wordmark__sun" /></span>ly
                 </span>
               </h1>
-              <p className="hero__tagline">Structure your day. Find your peace.</p>
-              <p className="lede">
+              <p className="hero__tagline" data-reveal>Structure your day. Find your peace.</p>
+              <p className="lede" data-reveal>
                 Steadily keeps your routine, your notes, your mood and your spending in one calm place. Plan in the morning, check
                 things off as you go, and see at night how the day really went.
               </p>
-              <div className="hero__cta">
+              <div className="hero__cta" data-reveal>
                 <a className="btn" href="#download">Download for Android</a>
                 <a className="btn btn--ghost" href="#day">See how a day works</a>
               </div>
@@ -269,24 +268,26 @@ export default function Home() {
               <h2 id="h-day">Four small steps, every day.</h2>
             </div>
             <div className="steps-path">
-              <span className="steps-path__trail" aria-hidden="true" />
-              <ol className="steps">
-                {STEPS.map((s, i) => (
-                  <li key={s.title} className="step">
-                    <div className="step__media" data-reveal>
-                      <Phone src={s.screen} alt={s.alt} />
-                    </div>
-                    <div className="step__copy" data-reveal>
-                      <span className="step__num" aria-hidden="true">{i + 1}</span>
-                      <h3>{s.title}</h3>
-                      <p>{s.text}</p>
-                      <ul className="checks">
-                        {s.points.map((p) => <li key={p}>{p}</li>)}
-                      </ul>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <div className="steps-pin">
+                <span className="steps-path__trail" aria-hidden="true" />
+                <ol className="steps">
+                  {STEPS.map((s, i) => (
+                    <li key={s.title} className="step" style={{ '--n': i } as React.CSSProperties}>
+                      <div className="step__media" data-reveal>
+                        <Phone src={s.screen} alt={s.alt} />
+                      </div>
+                      <div className="step__copy" data-reveal>
+                        <span className="step__num" aria-hidden="true">{i + 1}</span>
+                        <h3>{s.title}</h3>
+                        <p>{s.text}</p>
+                        <ul className="checks">
+                          {s.points.map((p) => <li key={p}>{p}</li>)}
+                        </ul>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
             </div>
           </div>
         </section>
@@ -296,14 +297,9 @@ export default function Home() {
             <p className="kicker">Steadily screens</p>
             <h2 id="h-screens">Inside Steadily.</h2>
           </div>
-          <ul className="gallery" tabIndex={0} aria-label="App screens, scroll sideways for more">
-            {SCREENS.map(([src, label], i) => (
-              <li key={src} data-reveal style={stagger(i)}>
-                <Phone src={src} alt={`${label} screen`} />
-                <span>{label}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="wrap" data-reveal>
+            <ScreenShow screens={SCREENS} />
+          </div>
         </section>
 
         <section className="privacy" id="privacy" aria-labelledby="h-privacy">
@@ -348,22 +344,13 @@ export default function Home() {
             <p>Set up your routine in a few minutes. Steadily takes it from there.</p>
             <div className="hero__cta">
               <a className="btn btn--sun" href="/downloads/steadily.apk" download>Download for Android</a>
-              <span className="btn btn--outline" aria-disabled="true">iOS coming soon</span>
             </div>
           </div>
         </section>
       </main>
       <ScrollEffects />
 
-      <Footer>
-        <nav aria-label="Footer">
-          <ul className="footer__links">
-            <li><a href="#day">How a day works</a></li>
-            <li><a href="#faq">FAQ</a></li>
-            <li><Link href="/privacy">Privacy policy</Link></li>
-          </ul>
-        </nav>
-      </Footer>
+      <Footer />
     </>
   );
 }

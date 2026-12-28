@@ -4,7 +4,7 @@ import Phone from './Phone';
 // The logo's switchback trail, scaled up: it climbs behind the phones and ends at the sun
 export default function TrailHero() {
   return (
-    <div className="trail-hero">
+    <div className="trail-hero" data-reveal>
       <svg className="trail-hero__art" viewBox="0 0 100 100" aria-hidden="true">
         <circle className="trail-hero__glow" cx="73.5" cy="26" r="22" />
         <path className="trail-hero__path" d={MARK_PATH} pathLength={1} />

@@ -4,7 +4,8 @@ import { fromTemplate } from '@/features/tasks/demo-routine';
 import { api } from '@/services/api';
 import { send } from '@/services/send';
 import type { DailyActivity, RoutineActivity } from '@/types/routine';
-import { fromDayKey, todayKey } from '@/utils/date';
+import { notice } from '@/utils/confirm';
+import { completionBlock, fromDayKey, todayKey } from '@/utils/date';
 import { newId } from '@/utils/id';
 
 let routines: RoutineActivity[] = [];
@@ -155,6 +156,11 @@ export function updateActivity(id: string, patch: Partial<DailyActivity>) {
 export function toggleComplete(id: string) {
   const current = findActivity(id);
   if (!current) return;
+  const blocked = current.status !== 'completed' && completionBlock(current.date, current.startTime, current.endTime);
+  if (blocked) {
+    notice('Not in its time window', blocked);
+    return;
+  }
   sendActivity(current.id, api('POST', `/activities/${current.id}/toggle-complete`));
   applyLocal(
     id,

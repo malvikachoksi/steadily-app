@@ -110,6 +110,20 @@ export function formatClock(clock?: string) {
   return clock ? formatTime(dateAtClock(clock)) : 'Flexible';
 }
 
+// Why a timed activity can't be marked done right now, or null when it can
+export function completionBlock(date: string, start?: string, end?: string, now = new Date()) {
+  if (!start) return null;
+  const today = todayKey();
+  const clock = clockOf(now);
+  if (date > today || (date === today && clock < start)) {
+    return `It starts at ${formatClock(start)}. You can complete it from then.`;
+  }
+  if (end && (date < today || (date === today && clock > end))) {
+    return `The time to complete it ended at ${formatClock(end)}.`;
+  }
+  return null;
+}
+
 export function formatRange(start?: string, end?: string) {
   if (!start) return 'Flexible';
   return end ? `${formatClock(start)} – ${formatClock(end)}` : formatClock(start);

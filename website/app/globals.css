@@ -177,13 +177,6 @@ p {
   background: #ffd38f;
 }
 
-.btn--outline {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.45);
-  color: rgba(255, 255, 255, 0.85);
-  cursor: default;
-}
-
 /* Brand */
 
 .brand {
@@ -278,16 +271,6 @@ p {
   gap: 14px;
   font-weight: 600;
   color: var(--ink-soft);
-}
-
-.app-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 15px;
-  background: linear-gradient(140deg, var(--dusk), var(--night));
-  box-shadow: 0 10px 24px -10px rgba(59, 22, 120, 0.6);
 }
 
 .wordmark {
@@ -663,36 +646,225 @@ p {
   color: var(--sun);
 }
 
-.gallery {
-  --inset: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+.screens {
+  overflow: clip;
+}
+
+.show button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.show :focus-visible {
+  outline-color: var(--sun);
+}
+
+.show__switch {
   display: flex;
-  gap: 24px;
+  width: fit-content;
+  margin-top: 28px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.show__switch button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 200ms, color 200ms;
+}
+
+.show .show__switch button[aria-pressed='true'] {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.show__stage {
   list-style: none;
-  margin: 48px 0 0;
-  padding: 8px var(--inset) 24px;
-  scroll-padding-inline: var(--inset);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+  margin: 0;
+  padding: 0;
 }
 
-.gallery li {
-  flex: none;
-  width: clamp(200px, 22vw, 250px);
-  scroll-snap-align: start;
-}
-
-.gallery .phone {
-  background: #120a24;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-}
-
-.gallery span {
+.show__item button {
   display: block;
-  margin-top: 14px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  text-align: center;
+}
+
+.show .phone {
+  background: #120a24;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 30px 60px -24px rgba(0, 0, 0, 0.75);
+}
+
+/* Slideshow: the current screen faces you, the rest turn away on both sides */
+
+[data-view='slides'] .show__stage {
+  --w: clamp(190px, 30svh, 280px);
+  position: relative;
+  height: calc(var(--w) * 2.1);
+  margin-top: 40px;
+  perspective: 1400px;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+[data-view='slides'] .show__stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--w) * 2.6);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 196, 107, 0.28), transparent);
+  pointer-events: none;
+}
+
+[data-view='slides'] .show__item {
+  position: absolute;
+  left: calc(50% - var(--w) / 2);
+  top: 0;
+  width: var(--w);
+  transform: translateX(calc(var(--side) * (var(--w) * 0.36 + var(--depth) * var(--w) * 0.5)))
+    translateZ(calc(var(--depth) * -110px)) rotateY(calc(var(--side) * -38deg));
+  filter: brightness(calc(1 - var(--depth) * 0.2));
+  transition:
+    transform 700ms var(--ease),
+    filter 700ms var(--ease),
+    opacity 400ms,
+    visibility 400ms;
+}
+
+[data-view='slides'] .show__item.is-far {
+  opacity: 0;
+  visibility: hidden;
+}
+
+[data-view='slides'] .show__label {
+  display: none;
+}
+
+.show__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.show__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background-color 160ms;
+}
+
+.show__arrow:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.show__caption {
+  flex: 0 1 420px;
+  min-height: 84px;
+  text-align: center;
+}
+
+.show__caption > div {
+  animation: lift 500ms var(--ease) both;
+}
+
+.show__caption h3 {
+  color: var(--white);
+  font-size: 1.6rem;
+}
+
+.show__caption p {
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.45;
+}
+
+.show__foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.show__tabs {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.show__tabs button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: transparent;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  transition: background-color 200ms, color 200ms;
+}
+
+.show__tabs button:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.show .show__tabs button[aria-current='true'] {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--night);
+}
+
+/* Gallery: every screen at once, tap one to open it in the slideshow */
+
+[data-view='all'] .show__stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 40%), 1fr));
+  gap: 32px 20px;
+  margin-top: 40px;
+}
+
+[data-view='all'] .show__item {
+  animation: lift 600ms calc(var(--i) * 40ms) var(--ease) both;
+}
+
+[data-view='all'] .show__item button {
+  transition: transform 300ms var(--ease);
+}
+
+[data-view='all'] .show__item button:hover {
+  transform: translateY(-8px);
+}
+
+.show__label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
 }
 
 /* Privacy */
@@ -876,9 +1048,22 @@ p {
 }
 
 .legal p,
-.legal ul {
+.legal ul,
+.legal ol {
   margin-top: 12px;
   color: var(--ink-soft);
+}
+
+.legal li + li {
+  margin-top: 6px;
+}
+
+.legal .btn {
+  margin: 8px 0;
+}
+
+.legal .faq {
+  padding: 0;
 }
 
 .legal .updated {
@@ -891,13 +1076,23 @@ p {
   opacity: 0;
   transform: translateY(28px);
   transition:
-    opacity 700ms var(--ease),
-    transform 800ms var(--ease);
-  transition-delay: calc(var(--i, 0) * 90ms);
+    opacity 450ms var(--ease),
+    transform 600ms var(--ease);
 }
 
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
+  transform: none;
+  transition-duration: 700ms, 800ms;
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.reveal-ready [data-reveal].is-above:not(.is-visible) {
+  transform: translateY(-28px);
+}
+
+/* Last thing on the page: a shift could keep it from ever scrolling into range */
+.reveal-ready .footer [data-reveal]:not(.is-visible) {
   transform: none;
 }
 
@@ -905,7 +1100,7 @@ p {
   transform: translateX(-48px);
 }
 
-.reveal-ready .step__copy[data-reveal] {
+.reveal-ready .step__copy[data-reveal].is-visible {
   transition-delay: 120ms;
 }
 
@@ -919,14 +1114,6 @@ p {
 
 .reveal-ready .step:nth-child(even) .step__copy[data-reveal]:not(.is-visible) {
   transform: translateX(-48px);
-}
-
-.reveal-ready .gallery li[data-reveal] {
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
-
-.reveal-ready .gallery li[data-reveal]:not(.is-visible) {
-  transform: translateX(64px);
 }
 
 /* The day trail: a line that fills as you scroll, with a marker that lights up at each step */
@@ -1119,6 +1306,221 @@ p {
 
   .hero__cta .btn {
     width: 100%;
+  }
+}
+
+/* Desktop: the steps are a deck, each card sticks and the next one lands on top of it */
+
+@media (min-width: 981px) and (min-height: 640px) {
+  .reveal-ready .steps-path {
+    padding-left: 0;
+  }
+
+  .reveal-ready .steps-path__trail,
+  .reveal-ready .step::before {
+    display: none;
+  }
+
+  .reveal-ready .steps {
+    --peek: 18px;
+    --card: min(100svh - 166px, 680px);
+    display: flex;
+    flex-direction: column;
+    gap: 30vh;
+  }
+
+  /* Holds the finished deck in place for a moment before it scrolls away */
+  .reveal-ready .steps::after {
+    content: '';
+  }
+
+  .reveal-ready .step {
+    position: sticky;
+    top: calc(88px + var(--n) * var(--peek));
+    flex: none;
+    height: var(--card);
+    /* Equal release points, so the whole deck leaves together */
+    margin-bottom: calc((3 - var(--n)) * var(--peek));
+    padding-block: 24px;
+    background: linear-gradient(180deg, var(--white), #fbfafd);
+    box-shadow: 0 -18px 40px -28px rgba(59, 22, 120, 0.45);
+    transform: scale(calc(1 - var(--cover, 0) * (3 - var(--n)) * 0.02));
+    transform-origin: top;
+  }
+
+  .reveal-ready .step__media .phone {
+    width: calc((var(--card) - 64px) / 2.1);
+  }
+}
+
+/* Phones and tablets: the steps share one pinned card and swap in place as you scroll */
+
+@media (max-width: 980px) {
+  .reveal-ready [data-reveal]:not(.is-visible) {
+    transform: translateY(44px) scale(0.95);
+  }
+
+  .reveal-ready [data-reveal].is-above:not(.is-visible) {
+    transform: translateY(-44px) scale(0.95);
+  }
+
+  .reveal-ready .footer [data-reveal]:not(.is-visible) {
+    transform: none;
+  }
+}
+
+@media (max-width: 980px) and (min-height: 600px) {
+  .reveal-ready .steps-path {
+    height: 380vh;
+    margin-top: 32px;
+    padding-left: 0;
+  }
+
+  .reveal-ready .steps-pin {
+    position: sticky;
+    top: 84px;
+    height: min(100svh - 100px, 760px);
+    max-width: 560px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid var(--mist);
+    background: linear-gradient(180deg, var(--white), rgba(255, 255, 255, 0.4));
+  }
+
+  .reveal-ready .steps-path__trail {
+    left: 24px;
+    right: 24px;
+    top: 16px;
+    bottom: auto;
+    width: auto;
+    height: 4px;
+  }
+
+  .reveal-ready .steps-path__trail::after {
+    background: linear-gradient(90deg, var(--dusk), var(--night) 70%, var(--sun));
+    transform-origin: left;
+    transform: scaleX(var(--trail, 0));
+  }
+
+  .reveal-ready .steps {
+    display: block;
+    height: 100%;
+    margin: 0;
+  }
+
+  .reveal-ready .steps .step {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 36px 24px 20px;
+    border: 0;
+    background: none;
+  }
+
+  .reveal-ready .step::before {
+    display: none;
+  }
+
+  .reveal-ready .steps .step .step__media {
+    order: 0;
+    flex: 0 0 44%;
+    align-items: flex-start;
+    overflow: hidden;
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+
+  .reveal-ready .step__media .phone {
+    width: min(270px, 66%);
+    box-shadow: none;
+  }
+
+  .reveal-ready .step__copy {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: center;
+  }
+
+  .reveal-ready .step__copy h3 {
+    margin-top: 0;
+    font-size: clamp(1.4rem, 6vw, 2rem);
+  }
+
+  .reveal-ready .step__copy > p,
+  .reveal-ready .step__copy > .checks {
+    grid-column: 1 / -1;
+  }
+
+  .reveal-ready .step__copy > p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .reveal-ready .step__copy > .checks {
+    margin-top: 16px;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+
+  .reveal-ready .steps-pin .steps .step:not(.is-active) [data-reveal] {
+    opacity: 0;
+    transition-duration: 300ms, 450ms;
+    transition-delay: 0ms;
+  }
+
+  .reveal-ready .steps-pin .steps .step:not(.is-active) .step__media[data-reveal] {
+    transform: translateY(35%) scale(0.88);
+  }
+
+  .reveal-ready .steps-pin .steps .step:not(.is-active) .step__copy[data-reveal] {
+    transform: translateY(36px);
+  }
+
+  .reveal-ready .steps-pin .steps .step.is-past .step__media[data-reveal] {
+    transform: translateY(-35%) scale(0.88);
+  }
+
+  .reveal-ready .steps-pin .steps .step.is-past .step__copy[data-reveal] {
+    transform: translateY(-36px);
+  }
+
+  .reveal-ready .steps-pin .steps .step.is-active [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition-delay: 140ms;
+  }
+
+  .reveal-ready .steps-pin .steps .step.is-active .step__copy[data-reveal] {
+    transition-delay: 220ms;
+  }
+}
+
+@media (max-width: 980px) and (min-height: 600px) and (max-height: 760px) {
+  .reveal-ready .step__copy > .checks {
+    display: none;
+  }
+
+  .reveal-ready .steps .step .step__media {
+    flex-basis: 56%;
+  }
+}
+
+@media (max-width: 980px) and (min-height: 761px) and (max-height: 830px) {
+  .reveal-ready .steps .step .step__media {
+    flex-basis: 37%;
+  }
+}
+
+/* Stacked in one column, so a stagger would only read as lag */
+@media (max-width: 560px) {
+  .reveal-ready .facts [data-reveal].is-visible,
+  .reveal-ready .helps__grid [data-reveal].is-visible,
+  .reveal-ready .privacy__list [data-reveal].is-visible,
+  .reveal-ready .faq [data-reveal].is-visible {
+    transition-delay: 0ms;
   }
 }
 

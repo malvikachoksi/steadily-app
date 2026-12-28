@@ -31,13 +31,14 @@ import {
   addDays,
   clockOf,
   dateAtClock,
+  completionBlock,
   dayKey,
   formatLongDate,
   formatRange,
   formatTime,
   fromDayKey,
 } from '@/utils/date';
-import { confirmDelete } from '@/utils/confirm';
+import { confirmDelete, notice } from '@/utils/confirm';
 
 const STATUSES: ActivityStatus[] = ['pending', 'completed', 'missed', 'skipped', 'rescheduled'];
 
@@ -68,7 +69,10 @@ export default function ActivityDetailScreen() {
 
   const setStatus = (status: ActivityStatus) => {
     setRescheduling(false);
-    if (status === 'missed') {
+    const blocked = status === 'completed' && completionBlock(task.date, task.startTime, task.endTime);
+    if (blocked) {
+      notice('Not in its time window', blocked);
+    } else if (status === 'missed') {
       router.push({ pathname: '/tasks/missed', params: { id: task.id } });
     } else if (status === 'rescheduled') {
       setRescheduling(true);

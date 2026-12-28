@@ -1,4 +1,5 @@
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -34,6 +35,10 @@ export default function HomeScreen() {
   const now = new Date();
   const done = tasks.filter((t) => t.status === 'completed').length;
   const rate = tasks.length ? done / tasks.length : 0;
+  const initials = profile.name
+    .split(' ')
+    .map((p) => p[0])
+    .join('');
 
   const shortcuts: { icon: IconName; label: string; onPress: () => void }[] = [
     {
@@ -77,9 +82,18 @@ export default function HomeScreen() {
             accessibilityRole="button"
             accessibilityLabel="Profile"
             hitSlop={8}
-            onPress={() => router.navigate('/profile')}
-            style={styles.avatar}>
-            <MaterialIcons name="person" size={26} color={colors.primary} />
+            onPress={() => router.navigate('/profile')}>
+            <LinearGradient
+              colors={[colors.primaryContainer, colors.deepAmethyst]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.avatar}>
+              {initials ? (
+                <Text style={styles.initials}>{initials}</Text>
+              ) : (
+                <MaterialIcons name="person" size={26} color={colors.onPrimary} />
+              )}
+            </LinearGradient>
           </Pressable>
         </View>
 
@@ -200,9 +214,14 @@ const styles = themed(() => StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: colors.primaryFixed,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  initials: {
+    ...typography.bodyMd,
+    fontFamily: fontFamily.bold,
+    fontSize: 17,
+    color: colors.onPrimary,
   },
   section: {
     paddingHorizontal: spacing.marginMobile,

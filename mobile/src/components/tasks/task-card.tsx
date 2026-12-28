@@ -70,6 +70,9 @@ export function TaskCard({ task, last = false, onPress, onToggle }: Props) {
         <View style={styles.time}>
           <MaterialIcons name="schedule" size={18} color={colors.onSurfaceVariant} />
           <Text style={styles.timeText}>{formatClock(task.startTime)}</Text>
+          {!!task.startTime && !!task.endTime && (
+            <Text style={styles.timeText}>by {formatClock(task.endTime)}</Text>
+          )}
         </View>
       </Pressable>
     </View>
