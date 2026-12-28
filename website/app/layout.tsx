@@ -17,6 +17,12 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
+  openGraph: {
+    type: 'website',
+    siteName: 'Steadily',
+    images: [{ url: '/assets/og-image.png', width: 1200, height: 630, alt: 'Steadily app screens: My Day, day review and insights' }],
+  },
+  twitter: { card: 'summary_large_image', images: ['/assets/og-image.png'] },
   icons: {
     icon: { url: '/assets/favicon.svg', type: 'image/svg+xml' },
     apple: '/assets/apple-touch-icon.png',
